@@ -1,0 +1,149 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f7f9fb;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.question-block {
+    margin-bottom: 30px;
+}
+
+.question-text {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.answer-option {
+    display: block;
+    background-color: #f0f0f0;
+    border: 2px solid transparent;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+    user-select: none;
+}
+
+.answer-option.correct { background-color: #d4edda; border-color: #28a745; }
+.answer-option.wrong { background-color: #f8d7da; border-color: #dc3545; }
+.feedback { font-weight: bold; margin-top: 10px; }
+.hide { display: none; }
+
+
+input[type="radio"]:checked + label {
+    background-color: #e6f7ff;
+    border-color: #1890ff;
+}
+
+.answer-option:hover {
+    background-color: #e8e8e8;
+}
+
+input[type="radio"] {
+    display: none;
+}
+
+button {
+    background-color: #1890ff;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background-color: #1478cc;
+}
+
+.feedback-message {
+    margin-top: 15px;
+    font-size: 18px;
+    color: #28a745;
+}
+
+.feedback-message.fail {
+    color: #dc3545;
+}
+
+/* Result Animation and Styling */
+.result-box {
+    max-width: 600px;
+    margin: 60px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    text-align: center;
+    animation: slideFadeIn 0.5s ease-out;
+}
+
+.result-title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #333;
+}
+
+.result-subtitle {
+    font-size: 20px;
+    margin: 10px 0;
+    color: #555;
+}
+
+.result-score {
+    font-size: 40px;
+    margin-top: 20px;
+    color: #1890ff;
+    font-weight: bold;
+}
+
+/* Animation for result fade-in */
+@keyframes slideFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#result {
+    display: none;  /* hide initially */
+    text-align: center;
+    max-width: 600px;
+    margin: 60px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+#result.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+

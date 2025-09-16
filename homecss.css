@@ -1,0 +1,93 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f9f9f9;
+    color: #333;
+}
+
+header {
+    background: #2c3e50;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+}
+
+nav {
+    background: #34495e;
+    color: white;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 0.5rem;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0.5rem 1rem;
+}
+
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1rem;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    padding: 1rem;
+    width: 300px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.05);
+}
+
+h2 {
+    color: #2c3e50;
+    font-size: 1.25rem;
+}
+
+.card p {
+    font-size: 0.95rem;
+}
+
+.card a {
+    display: inline-block;
+    margin-top: 0.5rem;
+    color: #2980b9;
+    text-decoration: underline;
+    font-size: 0.9rem;
+}
+
+main {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 1rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+}
+
+h1 {
+    font-size: 1.8rem;
+    color: white;
+}
+
+ul {
+    padding-left: 1.2rem;
+}
+footer {
+    text-align: center;
+    font-size: 0.85rem;
+    padding: 1rem;
+    color: #aaa;
+}
+
+.page-title{
+    color: black;
+    text-align: center;
+}
