@@ -14,7 +14,7 @@
 
   <nav>
     <a href="index.php">Home</a>
-    <a href="toggl.php">Toggl</a>
+    <a href="user_progress.php">Quiz Completion</a>
     <a href="hour-usage.php">Hour Usage</a>
     <a href="systems.php">Systems</a>
     <a href="communication.php">Communication</a>

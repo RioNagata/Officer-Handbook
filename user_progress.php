@@ -1,101 +1,88 @@
 <?php
 require_once "config.php";
 
-// Fetch user quiz progress
-$sql = "
-    SELECT 
-        u.username,
-        q.title AS quiz_title,
-        qr.score,
-        qr.completed_at
-    FROM users u
-    LEFT JOIN quiz_results qr ON u.id = qr.user_id
-    LEFT JOIN quizzes q ON q.id = qr.quiz_id
-    ORDER BY u.username, qr.completed_at DESC
-";
+// 1. Fetch all quizzes
+$quizResult = $mysqli->query("SELECT id, title FROM quizzes ORDER BY id");
+$quizzes = [];
+while ($q = $quizResult->fetch_assoc()) {
+    $quizzes[$q['id']] = $q['title'];
+}
 
-$result = $mysqli->query($sql);
-
-// Organize data by user
+// 2. Fetch all users
+$userResult = $mysqli->query("SELECT id, username FROM users ORDER BY username");
 $users = [];
+while ($u = $userResult->fetch_assoc()) {
+    $users[$u['id']] = $u['username'];
+}
+
+// 3. Fetch all quiz results (best score + last attempt)
+$result = $mysqli->query("
+    SELECT user_id, quiz_id, MAX(score) as best_score, MAX(completed_at) as last_attempt
+    FROM quiz_results
+    GROUP BY user_id, quiz_id
+");
+
+// Organize results by user and quiz
+$results = [];
 while ($row = $result->fetch_assoc()) {
-    $username = $row['username'];
-    if (!isset($users[$username])) {
-        $users[$username] = [];
-    }
-    $users[$username][] = [
-        'quiz_title' => $row['quiz_title'],
-        'score' => $row['score'],
-        'completed_at' => $row['completed_at']
+    $results[$row['user_id']][$row['quiz_id']] = [
+        'score' => $row['best_score'],
+        'last_attempt' => $row['last_attempt']
     ];
 }
 ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>User Quiz Progress</title>
+    <meta charset="UTF-8">
+    <title>User Quiz Summary</title>
     <link rel="stylesheet" href="quiz.css">
     <style>
-        .user-section {
-            margin-bottom: 40px;
-        }
-        .user-section h3 {
-            margin-bottom: 10px;
-            color: #1890ff;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 10px;
-        }
-        th, td {
-            padding: 10px;
-            border-bottom: 1px solid #e0e0e0;
-            text-align: left;
-        }
-        th {
-            background-color: #f2f2f2;
-        }
-        .no-progress {
-            color: #999;
-        }
+        .container { max-width: 1200px; margin: 40px auto; padding: 20px; background: #fff; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #e0e0e0; padding: 10px; text-align: center; }
+        th { background: #f2f2f2; color: #333; }
+        td.unattempted { color: #999; font-style: italic; }
+        .score { font-weight: bold; color: #1890ff; }
+        .date { display: block; font-size: 12px; color: #555; margin-top: 4px; }
+        h2 { color: #1890ff; margin-bottom: 20px; }
     </style>
 </head>
 <body>
 <?php include('navigation.php'); ?>
 <div class="container">
-    <h2>User Quiz Progress</h2>
-
-    <?php foreach ($users as $username => $progressList): ?>
-        <div class="user-section">
-            <h3>👤 <?= htmlspecialchars($username) ?></h3>
-
-            <?php if (count($progressList) > 0 && $progressList[0]['quiz_title']): ?>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Quiz</th>
-                            <th>Score</th>
-                            <th>Completed At</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <?php foreach ($progressList as $progress): ?>
-                            <tr>
-                                <td><?= htmlspecialchars($progress['quiz_title']) ?></td>
-                                <td><?= htmlspecialchars($progress['score']) ?></td>
-                                <td><?= htmlspecialchars($progress['completed_at']) ?></td>
-                            </tr>
-                        <?php endforeach; ?>
-                    </tbody>
-                </table>
-            <?php else: ?>
-                <p class="no-progress">No quiz results found.</p>
-            <?php endif; ?>
-        </div>
-    <?php endforeach; ?>
+    <h2>User Quiz Summary</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>User</th>
+                <?php foreach ($quizzes as $quizTitle): ?>
+                    <th><?= htmlspecialchars($quizTitle) ?></th>
+                <?php endforeach; ?>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($users as $userId => $username): ?>
+                <tr>
+                    <td><?= htmlspecialchars($username) ?></td>
+                    <?php foreach ($quizzes as $quizId => $quizTitle): ?>
+                        <?php if (isset($results[$userId][$quizId])): 
+                            $score = $results[$userId][$quizId]['score'];
+                            $date = date('Y-m-d', strtotime($results[$userId][$quizId]['last_attempt']));
+                        ?>
+                            <td>
+                                <span class="score"><?= htmlspecialchars($score) ?>%</span>
+                                <span class="date"><?= htmlspecialchars($date) ?></span>
+                            </td>
+                        <?php else: ?>
+                            <td class="unattempted">Unattempted</td>
+                        <?php endif; ?>
+                    <?php endforeach; ?>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
 </div>
-
 </body>
 </html>
