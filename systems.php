@@ -86,7 +86,7 @@
     </ul>
 
     <div class="quiz-link-container">
-      <a href="system-quiz.php" class="take-quiz-btn">Take the Quiz</a>
+      <a href="quiz.php?id=5" class="take-quiz-btn">Communication Quiz</a>
     </div>
   </main>
 

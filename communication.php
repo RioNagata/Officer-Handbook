@@ -1,3 +1,10 @@
+<?php
+$quiz = [
+    '2' => 1, // or whatever ID you want
+    'title' => 'Communication Quiz'
+];
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -95,8 +102,10 @@
       <p>Clear and consistent communication strengthens team collaboration, ensures accountability, and drives productivity. Following these protocols will help maintain a professional and efficient work environment.</p>
     </section>
     <div class="quiz-link-container">
-        <a href="quiz.php?id=<?= $quiz['2'] ?>"><?= htmlspecialchars($quiz['title']) ?></a>
+      <a href="quiz.php?id=2" class="take-quiz-btn">Communication Quiz</a>
     </div>
+
+
 
   </main>
 

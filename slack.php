@@ -65,7 +65,7 @@
     <h2>Why It Matters</h2>
     <p>Following these Slack guidelines ensures smoother collaboration, reduces misunderstandings, and helps us maintain a respectful, efficient, and professional work environment.</p>
     <div class="quiz-link-container">
-        <a href="slack-quiz.php" class="take-quiz-btn">Take the Quiz</a>
+      <a href="quiz.php?id=8" class="take-quiz-btn">Communication Quiz</a>
     </div>
 </main>
 

@@ -54,9 +54,65 @@ foreach ($quizData as &$question) {
 <head>
     <meta charset="UTF-8">
     <title><?= htmlspecialchars($quiz['title']) ?> - Quiz</title>
-    <link rel="stylesheet" href="quiz.css"> <!-- optional external CSS -->
     <style>
-        /* (your styles here, same as before) */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f7f9fb;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 { margin-bottom: 20px; color: #333; }
+
+        .question-card { margin-bottom: 30px; }
+        .question-text { font-size: 18px; margin-bottom: 10px; }
+        .answer-option {
+            display: block;
+            background-color: #f0f0f0;
+            border: 2px solid transparent;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+            user-select: none;
+        }
+        .answer-option.correct { background-color: #d4edda; border-color: #28a745; }
+        .answer-option.wrong { background-color: #f8d7da; border-color: #dc3545; }
+        .answer-option:hover { background-color: #e8e8e8; }
+        .feedback { font-weight: bold; margin-top: 10px; }
+
+        #progress-text { margin-bottom: 20px; font-weight: bold; }
+
+        /* Result styling and animation */
+        .result-box {
+            display: none; /* hidden initially */
+            text-align: center;
+            max-width: 600px;
+            margin: 60px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            animation: slideFadeIn 0.5s ease-out forwards;
+        }
+        .result-title { font-size: 28px; font-weight: bold; color: #333; }
+        .result-subtitle { font-size: 20px; margin: 10px 0; color: #555; }
+        .result-score { font-size: 40px; margin-top: 20px; color: #1890ff; font-weight: bold; }
+        .feedback-message { margin-top: 15px; font-size: 18px; }
+
+        @keyframes slideFadeIn {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
         .btn {
             margin: 10px;
             padding: 12px 24px;
@@ -69,7 +125,10 @@ foreach ($quizData as &$question) {
             font-size: 16px;
             transition: background 0.3s;
         }
-        .btn:hover { background: #0056b3; }
+        .btn:hover {
+            background: #0056b3;
+        }
+
     </style>
 </head>
 <body>
@@ -79,18 +138,22 @@ foreach ($quizData as &$question) {
     <div id="quiz-box"></div>
 
     <div id="result" class="result-box">
-        <div class="result-title">🎉 Quiz Completed!</div>
-        <div class="result-subtitle" id="score-summary"></div>
-        <div class="result-score" id="score-text"></div>
-        <div class="feedback-message" id="final-feedback"></div>
+    <div class="result-title">🎉 Quiz Completed!</div>
+    <div class="result-subtitle" id="score-summary"></div>
+    <div class="result-score" id="score-text"></div>
+    <div class="feedback-message" id="final-feedback"></div>
 
-        <!-- Buttons -->
+    <!-- Buttons -->
+    <div style="margin-top: 30px;">
         <div style="margin-top: 30px;">
             <a href="quiz.php?id=<?= $quizId ?>"><button class="btn">🔄 Retake Quiz</button></a>
             <a href="index.php"><button class="btn">🏠 Home</button></a>
         </div>
     </div>
 </div>
+
+</div>
+
 
 <script>
 const quizData = <?= json_encode($quizData) ?>;
@@ -149,7 +212,11 @@ function displayResult() {
     quizBox.innerHTML = "";
     progressText.innerText = "";
 
-    resultEl.style.display = "block";
+    resultEl.style.display = "block"; // show container
+    // Remove and re-add class to trigger animation if needed
+    resultEl.classList.remove("result-box");
+    void resultEl.offsetWidth; // force reflow
+    resultEl.classList.add("result-box");
 
     const percent = quizData.length ? Math.round((score / quizData.length) * 100) : 0;
     scoreSummaryEl.innerText = `You answered ${score} out of ${quizData.length} correctly.`;
@@ -168,6 +235,7 @@ function displayResult() {
     .catch(err => console.error("Error saving result:", err));
 }
 
+// Start quiz
 showQuestion();
 </script>
 </body>

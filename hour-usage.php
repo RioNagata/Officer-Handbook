@@ -60,7 +60,7 @@
     <p>Managing hours carefully is part of delivering professional service. By recording time correctly, naming tasks clearly, and using hours strategically, we maintain client trust and improve team efficiency. Responsible hour usage ensures we can deliver quality outcomes within agreed limits.</p>
     
     <div class="quiz-link-container">
-      <a href="hour-usage-quiz.php" class="take-quiz-btn">Take the Quiz</a>
+      <a href="quiz.php?id=3" class="take-quiz-btn">Communication Quiz</a>
     </div>
   </main>
 

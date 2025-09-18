@@ -69,8 +69,7 @@
     </ul>
 
     <div class="quiz-link-container">
-      <p>Test your understanding of company policies:</p>
-      <a href="policy-quiz.php" class="take-quiz-btn">Take the Quiz</a>
+      <a href="quiz.php?id=7" class="take-quiz-btn">Communication Quiz</a>
     </div>
 
   </main>
