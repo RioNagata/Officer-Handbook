@@ -118,68 +118,127 @@ footer {
 }
 
 .take-quiz-btn {
-    display: inline-block;
-    background-color: #1890ff;
-    color: #fff;
-    padding: 14px 28px;
-    font-size: 18px;
-    font-weight: 500;
-    border-radius: 8px;
-    text-decoration: none;
-    transition: background 0.3s, transform 0.2s;
+  display: inline-block;
+  background-color: #1890ff;
+  color: #fff;
+  padding: 14px 28px;
+  font-size: 18px;
+  font-weight: 500;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.3s, transform 0.2s;
 }
 
 .take-quiz-btn:hover {
-    background-color: #1478cc;
-    transform: translateY(-2px);
+  background-color: #1478cc;
+  transform: translateY(-2px);
 }
 
 .faq-container {
-      max-width: 800px;
-      margin: 2rem auto;
-    }
+    max-width: 800px;
+    margin: 2rem auto;
+  }
 
-    .faq-item {
-      border-bottom: 1px solid #ddd;
-      padding: 1rem 0;
-      cursor: pointer;
-      transition: background 0.2s;
-      display: flex;
-      flex-direction: column;
-    }
+  .faq-item {
+    border-bottom: 1px solid #ddd;
+    padding: 1rem 0;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
 
-    .faq-item:hover {
-      background: #f5f5f5;
-    }
+  .faq-item:hover {
+    background: #f5f5f5;
+  }
 
-    .faq-question {
-      font-weight: 600;
-      font-size: 1.1rem;
-      color: #2c3e50;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+  .faq-question {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #2c3e50;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
 
-    .faq-answer {
-      display: none;
-      margin-top: 0.8rem;
-      color: #555;
-      font-size: 0.95rem;
-      padding-left: 28px; /* align with text */
-    }
+  .faq-answer {
+    display: none;
+    margin-top: 0.8rem;
+    color: #555;
+    font-size: 0.95rem;
+    padding-left: 28px; /* align with text */
+  }
 
-    .faq-item.active .faq-answer {
-      display: block;
-    }
+  .faq-item.active .faq-answer {
+    display: block;
+  }
 
-    .faq-toggle {
-      font-size: 1.4rem;
-      color: #1abc9c;
-      transition: transform 0.3s;
-      flex-shrink: 0;
-    }
+  .faq-toggle {
+    font-size: 1.4rem;
+    color: #1abc9c;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
 
-    .faq-item.active .faq-toggle {
-      transform: rotate(45deg);
-    }
+  .faq-item.active .faq-toggle {
+    transform: rotate(45deg);
+  }
+
+  /* --- Global Reset for Navigation --- */
+.main-nav, .submenu {
+    list-style: none; /* Removes bullet points */
+    padding: 0;
+    margin: 0;
+}
+
+/* --- Main Navigation Alignment (Horizontal Bar) --- */
+.main-nav {
+    display: flex; /* Makes the main items line up horizontally */
+    align-items: center; /* VERTICALLY CENTERS all items (the fix for your issue) */
+    height: 50px; /* Example fixed height for the bar */
+}
+
+/* --- Main List Items --- */
+.main-nav > li {
+    position: relative; /* CRITICAL: Allows the submenu to be positioned absolutely relative to its parent */
+    height: 100%; /* Ensures the li fills the nav bar height for hover area */
+    display: flex; /* Ensures content (the <a> tag) is centered within the li */
+    align-items: center; 
+}
+
+/* --- All Top-Level Links --- */
+.main-nav a {
+    display: block; /* Makes the entire padding area clickable */
+    padding: 0 15px; /* Horizontal padding for spacing */
+    color: white;
+    text-decoration: none;
+    line-height: 50px; /* Set line-height equal to nav height to center text vertically */
+}
+
+
+/* --- Submenu Styling (The Dropdown) --- */
+.submenu {
+    display: none; /* Hide by default */
+    position: absolute; 
+    top: 100%; /* Position right below the parent li */
+    left: 0;
+    min-width: 150px; 
+    background-color: #555; /* Slightly different background color */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    z-index: 10; /* Ensures it sits above other page content */
+}
+
+.submenu li {
+    /* Submenu items should stack vertically */
+    display: block; 
+}
+
+.submenu a {
+    padding: 10px 15px; /* Adjust padding for a different look inside the submenu */
+    line-height: normal; /* Override the top-level line-height */
+}
+
+/* --- Submenu Interactivity --- */
+.has-submenu:hover > .submenu {
+    display: block; /* Show the submenu on hover */
+}

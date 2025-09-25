@@ -11,16 +11,28 @@
     <h1 class="webtitle">Officer Handbook Hub</h1>
     <p>Everything you need to know to operate confidently within our organization.</p>
   </header>
-
   <nav>
-    <a href="index.php">Home</a>
-    <a href="user_progress.php">Quiz Completion</a>
-    <a href="hour-usage.php">Hour Usage</a>
-    <a href="systems.php">Systems</a>
-    <a href="communication.php">Communication</a>
-    <a href="policy.php">Policy</a>
-    <a href="slack.php">Slack</a>
-    <a href="logout.php">Log Out</a>
-  </nav>
+  <ul class="main-nav">
+    <li><a href="index.php">Home</a></li>
+    <li><a href="user_progress.php">Quiz Completion</a></li>
+    
+    <li class="has-submenu">
+        <a href="systems.php">Knowledge</a>
+        
+        <ul class="submenu">
+            <li><a href="hour-usage.php">Hour Usage</a></li>
+            <li><a href="systems.php">Systems</a></li>
+            <li><a href="communication.php">Communication</a></li>
+            <li><a href="policy.php">Policy</a></li>
+            <li><a href="slack.php">Slack</a></li>
+        </ul>
+    </li>
+
+    <li><a href="faq.php">FAQ</a></li>
+    <li><a href="user_progress.php">Leaderboard</a></li>
+    <li><a href="personal_result.php">Personal Result</a></li>    
+    <li><a href="logout.php">Log Out</a></li>
+  </ul>
+</nav>
 </body>
 </html> 
