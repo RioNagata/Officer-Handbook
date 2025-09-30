@@ -1,3 +1,8 @@
+<?php
+session_start();
+require_once "config.php"; // Make sure this sets $mysqli
+?>
+
 <footer>
   &copy; 2025 Rio Nagata. All rights reserved.
 </footer>
@@ -16,10 +21,29 @@
       <h3 class="sidebar-title">Chats</h3>
       <div class="chat-item active" data-mode="public">🌍 Public Chat</div>
 
+      <!-- ✅ ✅ FIXED DIRECT MESSAGES SECTION -->
       <h4 class="sidebar-subtitle">Direct Messages</h4>
-      <div class="chat-item" data-user="sampitt13">👤 sampitt13</div>
-    </div>
+      <?php
+      if (!isset($_SESSION['user_id'])) {
+          echo '<div class="chat-item disabled">Not logged in</div>';
+      } else {
+          $loggedInId = $_SESSION['user_id'];
 
+          $stmt = $mysqli->prepare("SELECT id, username FROM users WHERE id != ?");
+          $stmt->bind_param("i", $loggedInId);
+          $stmt->execute();
+          $result = $stmt->get_result();
+
+          if ($result->num_rows > 0) {
+              while ($user = $result->fetch_assoc()) {
+                  echo '<div class="chat-item" data-user="' . $user['id'] . '">👤 ' . htmlspecialchars($user['username']) . '</div>';
+              }
+          } else {
+              echo '<div class="chat-item disabled">No other users</div>';
+          }
+      }
+      ?>
+    </div>
 
     <div id="chat-main">
       <div id="chat-messages"></div>
@@ -32,7 +56,6 @@
 </div>
 
 <style>
-  /* Floating button */
   #chat-toggle {
     position: fixed;
     bottom: 20px;
@@ -47,7 +70,6 @@
     z-index: 1000;
   }
 
-  /* Chat popup box */
   #chat-popup {
     position: fixed;
     bottom: 80px;
@@ -88,6 +110,7 @@
     border-right: 1px solid #ddd;
     overflow-y: auto;
     padding: 10px;
+    background: #f9f9f9;
   }
 
   #chat-main {
@@ -120,46 +143,43 @@
     color: #fff;
     border: none;
   }
-  #chat-sidebar {
-  width: 35%;
-  border-right: 1px solid #ddd;
-  overflow-y: auto;
-  padding: 10px;
-  background: #f9f9f9;
-}
 
-.sidebar-title {
-  margin: 0 0 10px;
-  font-size: 16px;
-  font-weight: bold;
-}
+  .sidebar-title {
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: bold;
+  }
 
-.sidebar-subtitle {
-  margin: 15px 0 5px;
-  font-size: 13px;
-  color: #666;
-  text-transform: uppercase;
-}
+  .sidebar-subtitle {
+    margin: 15px 0 5px;
+    font-size: 13px;
+    color: #666;
+    text-transform: uppercase;
+  }
 
-.chat-item {
-  padding: 8px 12px;
-  margin-bottom: 5px;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background 0.2s;
-  font-size: 14px;
-}
+  .chat-item {
+    padding: 8px 12px;
+    margin-bottom: 5px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-size: 14px;
+  }
 
-.chat-item:hover {
-  background: #eee;
-}
+  .chat-item:hover {
+    background: #eee;
+  }
 
-.chat-item.active {
-  background: #007bff;
-  color: white;
-  font-weight: bold;
-}
+  .chat-item.active {
+    background: #007bff;
+    color: white;
+    font-weight: bold;
+  }
 
+  .chat-item.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
 </style>
 
 <script>
@@ -174,13 +194,13 @@
   chatClose.addEventListener("click", () => {
     chatPopup.classList.add("hidden");
   });
-  document.querySelectorAll('.chat-item').forEach(item => {
-  item.addEventListener('click', () => {
-    document.querySelectorAll('.chat-item').forEach(i => i.classList.remove('active'));
-    item.classList.add('active');
-  });
-});
 
+  document.querySelectorAll('.chat-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.chat-item').forEach(i => i.classList.remove('active'));
+      item.classList.add('active');
+    });
+  });
 </script>
 
 <script>
@@ -246,4 +266,3 @@ async function loadMessages() {
 setInterval(loadMessages, 3000);
 loadMessages();
 </script>
-

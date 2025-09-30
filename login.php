@@ -1,108 +1,82 @@
 <?php
-// Initialize the session, without this redirect will not work
+// Initialize the session
 session_start();
 
-// Check if the user is already logged in, if yes then redirect him to welcome page
-if(isset($_SESSION["loggedin"]) && $_SESSION["loggedin"] === true){
+// If already logged in, redirect
+if (isset($_SESSION["loggedin"]) && $_SESSION["loggedin"] === true) {
     header("location: index.php");
     exit;
 }
- 
-// Include config file(connection to database)
+
+// Include database config
 require_once "config.php";
- 
-// Define variables and initialize with empty values
+
+// Initialize variables
 $username = $password = "";
 $username_err = $password_err = $login_err = "";
- 
-// Processing form data when form is submitted
-if($_SERVER["REQUEST_METHOD"] == "POST"){
- 
-    // Check if username is empty
-    if(empty(trim($_POST["username"]))){
+
+// Process form on submit
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+    // Validate username
+    if (empty(trim($_POST["username"]))) {
         $username_err = "Please enter username.";
-    } else{
+    } else {
         $username = trim($_POST["username"]);
     }
-    
-    // Check if password is empty
-    if(empty(trim($_POST["password"]))){
+
+    // Validate password
+    if (empty(trim($_POST["password"]))) {
         $password_err = "Please enter your password.";
-    } else{
+    } else {
         $password = trim($_POST["password"]);
     }
-    
-    // Validate credentials
-    if(empty($username_err) && empty($password_err)){
-        // Prepare a select statement
+
+    // If no input errors, check credentials
+    if (empty($username_err) && empty($password_err)) {
+
         $sql = "SELECT id, username, password FROM users WHERE username = ?";
-        
-        if($stmt = mysqli_prepare($mysqli, $sql)){
-            // Bind variables to the prepared statement as parameters
+
+        if ($stmt = mysqli_prepare($mysqli, $sql)) {
             mysqli_stmt_bind_param($stmt, "s", $param_username);
-            
-            // Set parameters
             $param_username = $username;
-            
-            // Attempt to execute the prepared statement
-            if(mysqli_stmt_execute($stmt)){
-                // Store result
+
+            if (mysqli_stmt_execute($stmt)) {
                 mysqli_stmt_store_result($stmt);
-                
-                // Check if username exists, if yes then verify password
-                if(mysqli_stmt_num_rows($stmt) == 1){                    
-                    // Bind result variables
-                    mysqli_stmt_bind_result($stmt, $id, $username, $password_check);
-                    if(mysqli_stmt_fetch($stmt)){
-                        // if the password match word to word or matched the php hash, login. else display error
-                        if($password == $password_check){
-                            // Password is correct, so start a new session
-                            session_start();
-                            
-                            // Store data in session variables
+
+                if (mysqli_stmt_num_rows($stmt) == 1) {
+                    mysqli_stmt_bind_result($stmt, $id, $db_username, $db_password);
+
+                    if (mysqli_stmt_fetch($stmt)) {
+                        // ✅ Check both plaintext and hashed passwords
+                        if ($password === $db_password || password_verify($password, $db_password)) {
+
+                            // ✅ Store in session
                             $_SESSION["loggedin"] = true;
                             $_SESSION["user_id"] = $id;
-                            $_SESSION["email"] = $email;  
-                            $_SESSION["username"] = $username;    
-                            $_SESSION["usertype"] = $usertype;                    
-                            
-                            // Redirect user to welcome page
+                            $_SESSION["username"] = $db_username;
+
+                            // ✅ Redirect
                             header("location: index.php");
-                        } else if(password_verify($password, $password_check)){
-                            // Password is correct, so start a new session
-                            session_start();
-                            
-                            // Store data in session variables
-                            $_SESSION["loggedin"] = true;
-                            $_SESSION["user_id"] = $id;
-                            $_SESSION["email"] = $email;  
-                            $_SESSION["username"] = $username; 
-                            $_SESSION["usertype"] = $usertype;                         
-                            // Redirect user to welcome page
-                            header("location: index.php");
+                            exit;
                         } else {
-                            // Password is not valid, display a generic error message
                             $login_err = "Invalid password.";
                         }
                     }
-                } else{
-                    // Username doesn't exist, display a generic error message
+                } else {
                     $login_err = "Invalid username.";
                 }
-            } else{
+            } else {
                 echo "Oops! Something went wrong. Please try again later.";
             }
 
-            // Close statement
             mysqli_stmt_close($stmt);
         }
     }
-    
-    // Close connection
+
     mysqli_close($mysqli);
 }
 ?>
- 
 
 <!DOCTYPE html>
 <html lang="en">
@@ -224,18 +198,21 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     <h2>Login</h2>
     <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
         <?php 
-        if(!empty($login_err)){
+        if (!empty($login_err)) {
             echo '<div class="form-group" style="color:red; margin-bottom:1rem;">' . $login_err . '</div>';
         } 
         ?>
         <div class="form-group">
             <label>Username</label>
-            <input type="text" name="username" class="form-control <?php echo (!empty($username_err)) ? 'is-invalid' : ''; ?>" value="<?php echo $username; ?>">
+            <input type="text" name="username" 
+                   class="form-control <?php echo (!empty($username_err)) ? 'is-invalid' : ''; ?>" 
+                   value="<?php echo $username; ?>">
             <span class="invalid-feedback"><?php echo $username_err; ?></span>
         </div>    
         <div class="form-group">
             <label>Password</label>
-            <input type="password" name="password" class="form-control <?php echo (!empty($password_err)) ? 'is-invalid' : ''; ?> ">
+            <input type="password" name="password" 
+                   class="form-control <?php echo (!empty($password_err)) ? 'is-invalid' : ''; ?>">
             <span class="invalid-feedback"><?php echo $password_err; ?></span>
         </div>
         <div class="form-group center">
