@@ -23,26 +23,7 @@ require_once "config.php"; // Make sure this sets $mysqli
 
       <!-- ✅ ✅ FIXED DIRECT MESSAGES SECTION -->
       <h4 class="sidebar-subtitle">Direct Messages</h4>
-      <?php
-      if (!isset($_SESSION['user_id'])) {
-          echo '<div class="chat-item disabled">Not logged in</div>';
-      } else {
-          $loggedInId = $_SESSION['user_id'];
-
-          $stmt = $mysqli->prepare("SELECT id, username FROM users WHERE id != ?");
-          $stmt->bind_param("i", $loggedInId);
-          $stmt->execute();
-          $result = $stmt->get_result();
-
-          if ($result->num_rows > 0) {
-              while ($user = $result->fetch_assoc()) {
-                  echo '<div class="chat-item" data-user="' . $user['id'] . '">👤 ' . htmlspecialchars($user['username']) . '</div>';
-              }
-          } else {
-              echo '<div class="chat-item disabled">No other users</div>';
-          }
-      }
-      ?>
+      <div id="dm-list"></div>
     </div>
 
     <div id="chat-main">
@@ -262,7 +243,45 @@ async function loadMessages() {
   container.scrollTop = container.scrollHeight;
 }
 
-// Auto-refresh
-setInterval(loadMessages, 3000);
+async function loadDMUsers() {
+  const res = await fetch("get_dm_users.php");
+  const users = await res.json();
+  const dmList = document.getElementById("dm-list");
+
+  if (!users.length) {
+    dmList.innerHTML = '<div class="chat-item disabled">No other users</div>';
+    return;
+  }
+
+  dmList.innerHTML = users
+    .map(user => 
+      `<div class="chat-item" data-user="${user.id}">👤 ${user.username}</div>`
+    )
+    .join("");
+
+  // Re-bind click handlers for new elements
+  document.querySelectorAll('.chat-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.chat-item').forEach(i => i.classList.remove('active'));
+      item.classList.add('active');
+
+      if (item.dataset.mode === "public") {
+        chatMode = "public";
+        recipientId = null;
+      } else {
+        chatMode = "dm";
+        recipientId = item.dataset.user;
+      }
+
+      loadMessages();
+    });
+  });
+}
+
+// ✅ Load DM users initially
+loadDMUsers();
+
+// ✅ Refresh DM list every 5 seconds
+setInterval(loadDMUsers, 5000);
 loadMessages();
 </script>
