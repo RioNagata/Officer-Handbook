@@ -161,12 +161,24 @@ require_once "config.php"; // Make sure this sets $mysqli
     opacity: 0.5;
     pointer-events: none;
   }
+  .chat-item.has-new {
+  background: #ffdf88 !important;
+  font-weight: bold;
+}
+.chat-item.has-new::after {
+  content: "•";
+  color: blue;
+  font-size: 20px;
+  margin-left: 6px;
+}
 </style>
 
 <script>
+  const loggedInUserId = <?= json_encode($_SESSION['user_id'] ?? null) ?>;
   const chatToggle = document.getElementById("chat-toggle");
   const chatPopup = document.getElementById("chat-popup");
   const chatClose = document.getElementById("chat-close");
+
 
   chatToggle.addEventListener("click", () => {
     chatPopup.classList.toggle("hidden");
@@ -188,23 +200,8 @@ require_once "config.php"; // Make sure this sets $mysqli
 let chatMode = "public";
 let recipientId = null;
 
-// Handle switching chats
-document.querySelectorAll('.chat-item').forEach(item => {
-  item.addEventListener('click', () => {
-    document.querySelectorAll('.chat-item').forEach(i => i.classList.remove('active'));
-    item.classList.add('active');
-
-    if (item.dataset.mode === "public") {
-      chatMode = "public";
-      recipientId = null;
-    } else {
-      chatMode = "dm";
-      recipientId = item.dataset.user;
-    }
-
-    loadMessages();
-  });
-});
+// ✅ Track last message count per chat (public + each DM user)
+let lastMessageCounts = { public: 0 };
 
 // Send message
 document.getElementById("chat-form").addEventListener("submit", async (e) => {
@@ -225,7 +222,7 @@ document.getElementById("chat-form").addEventListener("submit", async (e) => {
   loadMessages();
 });
 
-// Load messages
+// ✅ Load messages (public or DM)
 async function loadMessages() {
   let url = "get_messages.php?mode=" + chatMode;
   if (chatMode === "dm" && recipientId) {
@@ -236,6 +233,13 @@ async function loadMessages() {
   const data = await res.json();
   const container = document.getElementById("chat-messages");
 
+  if (data.length) {
+    const latest = data[data.length - 1]; // Get the most recent message
+    
+    // ✅ Only highlight if it's NOT the logged-in user's own message
+    highlightIncomingChat(latest);
+  }
+
   container.innerHTML = data.map(
     msg => `<div><strong>${msg.username}</strong> [${msg.time}]: ${msg.message}</div>`
   ).join("");
@@ -243,6 +247,30 @@ async function loadMessages() {
   container.scrollTop = container.scrollHeight;
 }
 
+
+// ✅ Highlight correct chat tab when new message arrives
+function highlightIncomingChat(latestMessage) {
+  // Don't highlight for the sender
+  if (latestMessage.sender_id == loggedInUserId) return;
+
+  // Public chat
+  if (!latestMessage.recipient_id) {
+    const publicItem = document.querySelector('.chat-item[data-mode="public"]');
+    if (publicItem && !publicItem.classList.contains("active")) {
+      publicItem.classList.add("has-new");
+    }
+    return;
+  }
+
+  // Direct Message
+  const dmItem = document.querySelector(`.chat-item[data-user="${latestMessage.sender_id}"]`);
+  if (dmItem && !dmItem.classList.contains("active")) {
+    dmItem.classList.add("has-new");
+  }
+}
+
+
+// ✅ Load DM users dynamically
 async function loadDMUsers() {
   const res = await fetch("get_dm_users.php");
   const users = await res.json();
@@ -259,11 +287,16 @@ async function loadDMUsers() {
     )
     .join("");
 
-  // Re-bind click handlers for new elements
+  bindChatClicks();
+}
+
+// ✅ Bind sidebar click logic for public + DM
+function bindChatClicks() {
   document.querySelectorAll('.chat-item').forEach(item => {
     item.addEventListener('click', () => {
       document.querySelectorAll('.chat-item').forEach(i => i.classList.remove('active'));
       item.classList.add('active');
+      item.classList.remove('has-new'); // ✅ Clear highlight
 
       if (item.dataset.mode === "public") {
         chatMode = "public";
@@ -278,10 +311,12 @@ async function loadDMUsers() {
   });
 }
 
-// ✅ Load DM users initially
+// ✅ First-time setup
+bindChatClicks();
 loadDMUsers();
-
-// ✅ Refresh DM list every 5 seconds
-setInterval(loadDMUsers, 5000);
 loadMessages();
+
+// ✅ Auto-refresh
+setInterval(loadDMUsers, 5000);
+setInterval(loadMessages, 3000);
 </script>

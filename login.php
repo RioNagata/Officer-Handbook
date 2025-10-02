@@ -215,9 +215,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                    class="form-control <?php echo (!empty($password_err)) ? 'is-invalid' : ''; ?>">
             <span class="invalid-feedback"><?php echo $password_err; ?></span>
         </div>
-        <div class="form-group center">
+        <div class="form-group">
             <button type="submit" class="btn btn-primary btn-lg" value="Login">Login</button>
         </div>
+        <p>You don't have an account? <a href="register.php">Register here</a>.</p>
     </form>
   </div>
 </body>
