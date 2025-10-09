@@ -6,11 +6,12 @@ require_once "config.php"; // Make sure this sets $mysqli
 <footer class="site-footer">
   <div class="footer-container">
     <div class="footer-logo-section">
-      <img src="https://www.floatui.com/logo.svg" alt="Logo" class="footer-logo">
+      <h2 class="footer-heading">Officer Essentials Hub</h2>
       <p class="footer-text">
         Bringing people together through conversation and creativity. Designed with 💬 and code.
       </p>
     </div>
+
 
     <ul class="footer-nav">
   <li><a href="index.php">Home</a></li>
@@ -373,7 +374,6 @@ footer {
   }
 }
 
-
 /* Copyright text */
 .footer-copy {
   font-size: 13px;
@@ -381,8 +381,14 @@ footer {
   margin-top: 10px;
 }
 
-
-
+.footer-heading {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
 
 </style>
 <script>
