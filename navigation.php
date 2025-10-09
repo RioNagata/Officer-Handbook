@@ -34,5 +34,29 @@
     <li><a href="logout.php">Log Out</a></li>
   </ul>
 </nav>
+<script>
+  // Add hamburger toggle
+  const toggle = document.createElement('div');
+  toggle.classList.add('menu-toggle');
+  toggle.textContent = '☰ Menu';
+  document.querySelector('nav').prepend(toggle);
+
+  const mainNav = document.querySelector('.main-nav');
+
+  toggle.addEventListener('click', () => {
+    mainNav.classList.toggle('show');
+  });
+
+  // Enable submenu tap toggle on mobile
+  document.querySelectorAll('.has-submenu > a').forEach(link => {
+    link.addEventListener('click', e => {
+      if (window.innerWidth <= 768) {
+        e.preventDefault();
+        link.parentElement.classList.toggle('open');
+      }
+    });
+  });
+</script>
+
 </body>
 </html> 

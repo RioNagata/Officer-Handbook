@@ -3,12 +3,46 @@ session_start();
 require_once "config.php"; // Make sure this sets $mysqli
 ?>
 
-<footer>
-  &copy; 2025 Rio Nagata. All rights reserved.
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-logo-section">
+      <img src="https://www.floatui.com/logo.svg" alt="Logo" class="footer-logo">
+      <p class="footer-text">
+        Bringing people together through conversation and creativity. Designed with 💬 and code.
+      </p>
+    </div>
+
+    <ul class="footer-nav">
+  <li><a href="index.php">Home</a></li>
+  <li><a href="user_progress.php">Quiz Completion</a></li>
+
+  <li class="has-submenu">
+    <a href="systems.php">Knowledge</a>
+    <ul class="submenu">
+      <li><a href="hour-usage.php">Hour Usage</a></li>
+      <li><a href="systems.php">Systems</a></li>
+      <li><a href="communication.php">Communication</a></li>
+      <li><a href="policy.php">Policy</a></li>
+      <li><a href="slack.php">Slack</a></li>
+    </ul>
+  </li>
+
+  <li><a href="faq.php">FAQ</a></li>
+  <li><a href="user_progress.php">Leaderboard</a></li>
+  <li><a href="personal_result.php">Personal Result</a></li>    
+</ul>
+
+  </div>
 </footer>
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+
 
 <!-- Chat Toggle Button -->
 <div id="chat-toggle">💬 Chat</div>
+<div id="toast-container"></div>
 
 <!-- Chat Popup -->
 <div id="chat-popup" class="hidden">
@@ -21,7 +55,6 @@ require_once "config.php"; // Make sure this sets $mysqli
       <h3 class="sidebar-title">Chats</h3>
       <div class="chat-item active" data-mode="public">🌍 Public Chat</div>
 
-      <!-- ✅ ✅ FIXED DIRECT MESSAGES SECTION -->
       <h4 class="sidebar-subtitle">Direct Messages</h4>
       <div id="dm-list"></div>
     </div>
@@ -161,49 +194,257 @@ require_once "config.php"; // Make sure this sets $mysqli
     opacity: 0.5;
     pointer-events: none;
   }
+
   .chat-item.has-new {
-  background: #ffdf88 !important;
-  font-weight: bold;
+    background: #ffdf88 !important;
+    font-weight: bold;
+  }
+
+  .chat-item.has-new::after {
+    content: "•";
+    color: blue;
+    font-size: 20px;
+    margin-left: 6px;
+  }
+
+  #toast-container {
+    position: fixed;
+    bottom: 30px;
+    right: 20px;
+    z-index: 2000;
+  }
+
+  .toast {
+    background: #333;
+    color: #fff;
+    padding: 10px 16px;
+    margin-top: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.4s ease;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .site-footer {
+  background: linear-gradient(135deg, #1f1c2c, #007bff);
+  color: #f5f5f5;
+  padding: 60px 20px;
+  font-family: 'Poppins', sans-serif;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.2);
 }
-.chat-item.has-new::after {
-  content: "•";
-  color: blue;
-  font-size: 20px;
-  margin-left: 6px;
+
+.footer-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
 }
+
+.footer-logo-section {
+  margin-bottom: 30px;
+}
+
+.footer-logo {
+  width: 120px;
+  margin-bottom: 15px;
+  filter: brightness(0) invert(1);
+}
+
+.footer-text {
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 480px;
+  margin: 0 auto;
+  color: #d8e2ff;
+}
+
+.footer-nav {
+  list-style: none;
+  padding: 0;
+  margin: 30px 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.footer-nav a {
+  color: #e2e6ff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s, transform 0.2s;
+}
+
+.footer-nav a:hover {
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 25px;
+  margin-top: 35px;
+  font-size: 14px;
+  color: #d0d8ff;
+}
+
+.social-icons {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+  padding: 0;
+  margin: 0;
+}
+
+.social-icons a {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  color: #e6eaff;
+  font-size: 18px;
+  transition: all 0.3s;
+}
+
+.social-icons a:hover {
+  background: #fff;
+  color: #007bff;
+  border-color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .footer-nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+  }
+}
+
+footer {
+  background: linear-gradient(135deg, #1f1c2c, #928dab);
+  color: #fff;
+  padding: 30px 20px;
+  text-align: center;
+  border-top: 3px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+}
+
+/* --- Footer submenu mobile toggle --- */
+.footer-nav .has-submenu.open .submenu {
+  display: block;
+  position: static;
+  transform: none;
+  background: rgba(0, 0, 0, 0.8);
+  margin-top: 8px;
+  border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+  .footer-nav .submenu {
+    position: static;
+    transform: none;
+    background: rgba(0, 0, 0, 0.8);
+    margin-top: 8px;
+    display: none;
+  }
+
+  .footer-nav .has-submenu.open .submenu {
+    display: block;
+  }
+
+  .footer-nav .has-submenu > a::after {
+    content: " ▼";
+    font-size: 0.8rem;
+  }
+}
+
+
+/* Copyright text */
+.footer-copy {
+  font-size: 13px;
+  opacity: 0.8;
+  margin-top: 10px;
+}
+
+
+
+
 </style>
-
 <script>
-  const loggedInUserId = <?= json_encode($_SESSION['user_id'] ?? null) ?>;
-  const chatToggle = document.getElementById("chat-toggle");
-  const chatPopup = document.getElementById("chat-popup");
-  const chatClose = document.getElementById("chat-close");
+// --- Footer submenu toggle (mobile + desktop) ---
+document.querySelectorAll('.footer-nav .has-submenu > a').forEach(link => {
+  link.addEventListener('click', e => {
+    const parentLi = link.parentElement;
+    const submenu = parentLi.querySelector('.submenu');
 
+    // If submenu exists, prevent page navigation and toggle open state
+    if (submenu) {
+      e.preventDefault();
 
-  chatToggle.addEventListener("click", () => {
-    chatPopup.classList.toggle("hidden");
+      // Close any other open submenu
+      document.querySelectorAll('.footer-nav .has-submenu.open').forEach(openItem => {
+        if (openItem !== parentLi) openItem.classList.remove('open');
+      });
+
+      // Toggle this submenu
+      parentLi.classList.toggle('open');
+    }
   });
-
-  chatClose.addEventListener("click", () => {
-    chatPopup.classList.add("hidden");
-  });
-
-  document.querySelectorAll('.chat-item').forEach(item => {
-    item.addEventListener('click', () => {
-      document.querySelectorAll('.chat-item').forEach(i => i.classList.remove('active'));
-      item.classList.add('active');
-    });
-  });
+});
 </script>
 
+
 <script>
+const loggedInUserId = Number(<?= json_encode($_SESSION['user_id'] ?? 0) ?>);
+const chatToggle = document.getElementById("chat-toggle");
+const chatPopup = document.getElementById("chat-popup");
+const chatClose = document.getElementById("chat-close");
+
+chatToggle.addEventListener("click", () => {
+  chatPopup.classList.toggle("hidden");
+});
+chatClose.addEventListener("click", () => {
+  chatPopup.classList.add("hidden");
+});
+
+// --- Chat Logic ---
 let chatMode = "public";
 let recipientId = null;
 
-// ✅ Track last message count per chat (public + each DM user)
-let lastMessageCounts = { public: 0 };
+// Stores last seen message id for each chat
+let lastSeenMsgIds = {}; // e.g. {public: 123, dm_4: 456}
 
-// Send message
+// 🧠 Track shown notifications (so they don't reappear on refresh)
+let shownNotifications = JSON.parse(sessionStorage.getItem("shownNotifications") || "[]");
+
+function markNotificationShown(msgId) {
+  shownNotifications.push(msgId);
+  sessionStorage.setItem("shownNotifications", JSON.stringify(shownNotifications));
+}
+
+function hasNotificationBeenShown(msgId) {
+  return shownNotifications.includes(msgId);
+}
+
+function getChatKey(mode, id) {
+  return mode === "public" ? "public" : `dm_${id}`;
+}
+
 document.getElementById("chat-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const input = document.getElementById("chat-input");
@@ -222,55 +463,71 @@ document.getElementById("chat-form").addEventListener("submit", async (e) => {
   loadMessages();
 });
 
-// ✅ Load messages (public or DM)
 async function loadMessages() {
   let url = "get_messages.php?mode=" + chatMode;
   if (chatMode === "dm" && recipientId) {
     url += "&recipient_id=" + recipientId;
   }
 
-  const res = await fetch(url);
-  const data = await res.json();
-  const container = document.getElementById("chat-messages");
+  let res = await fetch(url);
+  let data = await res.json();
+  let container = document.getElementById("chat-messages");
+  let key = getChatKey(chatMode, recipientId);
 
-  if (data.length) {
-    const latest = data[data.length - 1]; // Get the most recent message
-    
-    // ✅ Only highlight if it's NOT the logged-in user's own message
-    highlightIncomingChat(latest);
-  }
+  let latestMsgId = data.length ? Number(data[data.length-1].id) : null;
+  let prevMsgId = lastSeenMsgIds[key] || 0;
+
+  let newMessages = data.filter(msg => Number(msg.id) > prevMsgId);
+
+  // ✅ Show notification only once per message
+  newMessages.forEach(msg => {
+    let senderId = Number(msg.sender_id);
+    let recipientIdMsg = msg.recipient_id === null ? null : Number(msg.recipient_id);
+
+    if (hasNotificationBeenShown(msg.id)) return;
+
+    // --- Public messages ---
+    if (recipientIdMsg === null && senderId !== loggedInUserId) {
+      highlightIncomingChat(msg, 'public');
+      markNotificationShown(msg.id);
+    }
+
+    // --- Direct messages ---
+    if (recipientIdMsg !== null &&
+        recipientIdMsg === loggedInUserId &&
+        senderId !== loggedInUserId) {
+      highlightIncomingChat(msg, 'dm');
+      markNotificationShown(msg.id);
+    }
+  });
+
+  lastSeenMsgIds[key] = latestMsgId || prevMsgId;
 
   container.innerHTML = data.map(
     msg => `<div><strong>${msg.username}</strong> [${msg.time}]: ${msg.message}</div>`
   ).join("");
-
   container.scrollTop = container.scrollHeight;
 }
 
-
-// ✅ Highlight correct chat tab when new message arrives
-function highlightIncomingChat(latestMessage) {
-  // Don't highlight for the sender
-  if (latestMessage.sender_id == loggedInUserId) return;
-
-  // Public chat
-  if (!latestMessage.recipient_id) {
+// Highlight and toast
+function highlightIncomingChat(msg, type) {
+  if (type === "public") {
     const publicItem = document.querySelector('.chat-item[data-mode="public"]');
-    if (publicItem && !publicItem.classList.contains("active")) {
+    if (publicItem && !publicItem.classList.contains("has-new")) {
       publicItem.classList.add("has-new");
     }
-    return;
+    showToast(`New public message from ${msg.username}: ${msg.message}`);
   }
 
-  // Direct Message
-  const dmItem = document.querySelector(`.chat-item[data-user="${latestMessage.sender_id}"]`);
-  if (dmItem && !dmItem.classList.contains("active")) {
-    dmItem.classList.add("has-new");
+  if (type === "dm") {
+    const dmItem = document.querySelector(`.chat-item[data-user="${msg.sender_id}"]`);
+    if (dmItem && !dmItem.classList.contains("has-new")) {
+      dmItem.classList.add("has-new");
+    }
+    showToast(`New DM from ${msg.username}: ${msg.message}`);
   }
 }
 
-
-// ✅ Load DM users dynamically
 async function loadDMUsers() {
   const res = await fetch("get_dm_users.php");
   const users = await res.json();
@@ -281,23 +538,33 @@ async function loadDMUsers() {
     return;
   }
 
-  dmList.innerHTML = users
-    .map(user => 
-      `<div class="chat-item" data-user="${user.id}">👤 ${user.username}</div>`
-    )
-    .join("");
+  dmList.innerHTML = users.map(user =>
+    `<div class="chat-item" data-mode="dm" data-user="${user.id}">👤 ${user.username}</div>`
+  ).join("");
 
   bindChatClicks();
 }
 
-// ✅ Bind sidebar click logic for public + DM
+function showToast(message) {
+  const container = document.getElementById("toast-container");
+  const toast = document.createElement("div");
+  toast.className = "toast";
+  toast.textContent = message;
+  container.appendChild(toast);
+
+  setTimeout(() => { toast.classList.add("show"); }, 10);
+  setTimeout(() => {
+    toast.classList.remove("show");
+    setTimeout(() => toast.remove(), 300);
+  }, 3000);
+}
+
 function bindChatClicks() {
   document.querySelectorAll('.chat-item').forEach(item => {
-    item.addEventListener('click', () => {
+    item.onclick = () => {
       document.querySelectorAll('.chat-item').forEach(i => i.classList.remove('active'));
       item.classList.add('active');
-      item.classList.remove('has-new'); // ✅ Clear highlight
-
+      item.classList.remove('has-new');
       if (item.dataset.mode === "public") {
         chatMode = "public";
         recipientId = null;
@@ -305,18 +572,16 @@ function bindChatClicks() {
         chatMode = "dm";
         recipientId = item.dataset.user;
       }
-
       loadMessages();
-    });
+    };
   });
 }
 
-// ✅ First-time setup
-bindChatClicks();
+// Initial load
 loadDMUsers();
 loadMessages();
 
-// ✅ Auto-refresh
+// Polling to detect new messages and new users
 setInterval(loadDMUsers, 5000);
 setInterval(loadMessages, 3000);
 </script>

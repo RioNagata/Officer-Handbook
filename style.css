@@ -1,3 +1,15 @@
+/* === Prevent horizontal scrolling on mobile === */
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+
 body {
   font-family: Arial, sans-serif;
   margin: 0;
@@ -183,62 +195,121 @@ footer {
   .faq-item.active .faq-toggle {
     transform: rotate(45deg);
   }
-
-  /* --- Global Reset for Navigation --- */
-.main-nav, .submenu {
-    list-style: none; /* Removes bullet points */
-    padding: 0;
-    margin: 0;
+/* === NAVIGATION === */
+nav {
+  background: #34495e;
+  color: white;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
 }
 
-/* --- Main Navigation Alignment (Horizontal Bar) --- */
 .main-nav {
-    display: flex; /* Makes the main items line up horizontally */
-    align-items: center; /* VERTICALLY CENTERS all items (the fix for your issue) */
-    height: 50px; /* Example fixed height for the bar */
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 0.5rem 1rem;
+  margin: 0;
 }
 
-/* --- Main List Items --- */
-.main-nav > li {
-    position: relative; /* CRITICAL: Allows the submenu to be positioned absolutely relative to its parent */
-    height: 100%; /* Ensures the li fills the nav bar height for hover area */
-    display: flex; /* Ensures content (the <a> tag) is centered within the li */
-    align-items: center; 
+.main-nav li {
+  position: relative;
+  margin: 0.5rem 1rem;
 }
 
-/* --- All Top-Level Links --- */
 .main-nav a {
-    display: block; /* Makes the entire padding area clickable */
-    padding: 0 15px; /* Horizontal padding for spacing */
-    color: white;
-    text-decoration: none;
-    line-height: 50px; /* Set line-height equal to nav height to center text vertically */
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
 }
 
+.main-nav a:hover {
+  color: #1abc9c;
+}
 
-/* --- Submenu Styling (The Dropdown) --- */
+/* Submenu dropdown */
+.has-submenu:hover .submenu {
+  display: block;
+}
+
 .submenu {
-    display: none; /* Hide by default */
-    position: absolute; 
-    top: 100%; /* Position right below the parent li */
-    left: 0;
-    min-width: 150px; 
-    background-color: #555; /* Slightly different background color */
-    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
-    z-index: 10; /* Ensures it sits above other page content */
+  display: none;
+  position: absolute;
+  top: 120%;
+  left: 0;
+  list-style: none;
+  background: #2c3e50;
+  padding: 0.5rem 0;
+  border-radius: 6px;
+  min-width: 180px;
+  z-index: 10;
 }
 
 .submenu li {
-    /* Submenu items should stack vertically */
-    display: block; 
+  margin: 0;
 }
 
 .submenu a {
-    padding: 10px 15px; /* Adjust padding for a different look inside the submenu */
-    line-height: normal; /* Override the top-level line-height */
+  display: block;
+  padding: 0.6rem 1rem;
 }
 
-/* --- Submenu Interactivity --- */
-.has-submenu:hover > .submenu {
-    display: block; /* Show the submenu on hover */
+.submenu a:hover {
+  background: #1abc9c;
+  color: #fff;
+}
+
+/* --- Mobile Navigation --- */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+    background: #34495e;
+    color: white;
+    padding: 0.8rem 1rem;
+    font-size: 1.3rem;
+    cursor: pointer;
+    text-align: right;
+  }
+
+  .main-nav {
+    flex-direction: column;
+    align-items: flex-start;
+    display: none;
+    width: 100%;
+  }
+
+  .main-nav.show {
+    display: flex;
+  }
+
+  .main-nav li {
+    width: 100%;
+    margin: 0;
+  }
+
+  .main-nav a {
+    padding: 0.8rem 1.2rem;
+    width: 100%;
+    display: block;
+  }
+
+  .has-submenu > a::after {
+    content: " ▼";
+    font-size: 0.8rem;
+  }
+
+  /* Prevent hover dropdowns on mobile */
+  .has-submenu:hover .submenu {
+    display: none;
+  }
+
+  .has-submenu.open .submenu {
+    display: block;
+    position: static;
+    background: #2c3e50;
+    width: 100%;
+  }
 }
