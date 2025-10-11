@@ -264,12 +264,18 @@ require_once "config.php"; // Make sure this sets $mysqli
   color: #d8e2ff;
 }
 
+.footer-nav .has-submenu {
+  position: relative;
+  overflow: visible;
+}
+
 .footer-nav {
   list-style: none;
   padding: 0;
   margin: 30px 0;
   display: flex;
   justify-content: center;
+  z-index: 2000; 
   flex-wrap: wrap;
   gap: 18px;
 }
@@ -285,6 +291,45 @@ require_once "config.php"; // Make sure this sets $mysqli
   color: #fff;
   transform: translateY(-2px);
 }
+
+/* --- Footer Submenu (Desktop) --- */
+.footer-nav .submenu {
+  display: none;
+  position: absolute;
+  background: rgba(0, 0, 0, 0.85);
+  padding: 0.5rem 0;
+  border-radius: 8px;
+  list-style: none;
+  min-width: 180px;
+  top: 100%;
+  left: 0;
+  z-index: 1000;
+}
+
+.footer-nav .submenu li {
+  margin: 0;
+}
+
+.footer-nav .submenu a {
+  display: block;
+  padding: 0.6rem 1rem;
+  color: #e2e6ff;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.footer-nav .submenu a:hover {
+  background: #007bff;
+  color: #fff;
+}
+
+/* Show submenu on hover (desktop only) */
+@media (min-width: 769px) {
+  .footer-nav .has-submenu:hover .submenu {
+    display: block;
+  }
+}
+
 
 .footer-bottom {
   display: flex;
