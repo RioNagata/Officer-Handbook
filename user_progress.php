@@ -125,5 +125,6 @@ uasort($totals, function($a, $b) {
         </tbody>
     </table>
 </div>
+<?php include('footer.php'); ?>
 </body>
 </html>

@@ -13,46 +13,68 @@ if (!isset($_SESSION['user_id'])) {
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Officer Essentials Hub</title>
-  <link rel="stylesheet" href="homecss.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Officer Handbook</title>
+  <link rel="stylesheet" href="styles.css"> <!-- your CSS file -->
 </head>
 <body>
-  <?php include('navigation.php');?>
+<?php include('navigation.php');?>
+  <!-- MAIN CONTENT -->
+  <main>
+    <h1>Welcome to the Officer Handbook</h1>
+    <p>
+      This handbook is your go-to guide for understanding your role, responsibilities, 
+      and the standards of our organization. Use the navigation above or the links below 
+      to quickly find the information you need.
+    </p>
 
-  <div class="grid">
-    <div class="card">
-      <h2>Toggl</h2>
-      <p>Learn about our mission, values, history, and organizational structure.</p>
-      <a href="toggl.php">Read More</a>
+    <h2>Table of Contents</h2>
+    <ul>
+      <li><a href="hour-usage.php">Hour Usage</a></li>
+            <li><a href="systems.php">Systems</a></li>
+            <li><a href="communication.php">Communication</a></li>
+            <li><a href="policy.php">Policy</a></li>
+            <li><a href="slack.php">Slack</a></li>
+    </ul>
+
+    <h2 id="resources">Featured Resources</h2>
+    <p>📌 <strong>Updated:</strong> Emergency Response Protocol (Oct 2025)</p>
+    <p>📌 <strong>Popular:</strong> Officer Communication Guidelines</p>
+
+    <h2 id="faq">Frequently Asked Questions</h2>
+    <div class="faq-container">
+      <div class="faq-item">
+        <div class="faq-question">
+          <span class="faq-toggle">+</span> What is the purpose of this handbook?
+        </div>
+        <div class="faq-answer">
+          It provides guidance, policies, and resources for officers to perform their duties effectively.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span class="faq-toggle">+</span> Where can I find emergency procedures?
+        </div>
+        <div class="faq-answer">
+          Check the <a href="#emergency">Emergency Protocols</a> section for detailed steps.
+        </div>
+      </div>
     </div>
+  </main>
 
-    <div class="card">
-      <h2>Hour Usage</h2>
-      <p>Understand your responsibilities and those of your peers. Role descriptions and expectations are outlined here.</p>
-      <a href="hour-usage.php">Read More</a>
-    </div>
+  <!-- FOOTER -->
+ <?php include('footer.php');?>
 
-    <div class="card">
-      <h2>Policies & Conduct</h2>
-      <p>Review our code of conduct, ethical guidelines, phone uses, dress code, and more.</p>
-      <a href="policy.php">Read More</a>
-    </div>
+  <!-- FAQ TOGGLE SCRIPT -->
+  <script>
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.addEventListener('click', () => {
+        item.classList.toggle('active');
+      });
+    });
+  </script>
 
-    <div class="card">
-      <h2>Systems & Tools</h2>
-      <p>Instructions and access links for key platforms and software you’ll use.</p>
-      <a href="systems.php">Read More</a>
-    </div>
-
-    <div class="card">
-      <h2>Communication Protocols</h2>
-      <p>Learn how we communicate internally, report issues, and document progress.</p>
-      <a href="communication.php">Read More</a>
-    </div>
-  </div>
-
-   <?php include('footer.php');?>
 </body>
 </html>

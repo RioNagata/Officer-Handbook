@@ -15,10 +15,9 @@ require_once "config.php"; // Make sure this sets $mysqli
 
     <ul class="footer-nav">
   <li><a href="index.php">Home</a></li>
-  <li><a href="user_progress.php">Quiz Completion</a></li>
 
   <li class="has-submenu">
-    <a href="systems.php">Knowledge</a>
+    <a href="knowledge.php">Knowledge</a>
     <ul class="submenu">
       <li><a href="hour-usage.php">Hour Usage</a></li>
       <li><a href="systems.php">Systems</a></li>

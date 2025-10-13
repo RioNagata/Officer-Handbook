@@ -94,5 +94,6 @@ while ($row = $resData->fetch_assoc()) {
         </tbody>
     </table>
 </div>
+<?php include('footer.php'); ?>
 </body>
 </html>
