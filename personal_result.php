@@ -3,7 +3,8 @@ session_start();
 require_once "config.php";
 
 if (!isset($_SESSION['user_id'])) {
-    die("You must be logged in to view this page.");
+    header("Location: login.php");
+    exit;
 }
 
 $loggedInUserId = $_SESSION['user_id'];

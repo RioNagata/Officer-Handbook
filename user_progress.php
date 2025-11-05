@@ -1,5 +1,9 @@
 <?php
 require_once "config.php";
+if (!isset($_SESSION['user_id'])) {
+    header("Location: login.php");
+    exit;
+}
 
 // 1. Fetch all quizzes
 $quizResult = $mysqli->query("SELECT id, title FROM quizzes ORDER BY id");
